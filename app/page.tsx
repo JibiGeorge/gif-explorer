@@ -62,13 +62,6 @@ export default function Home() {
     fetchGifs(true);
   }, [debouncedQuery]);
 
-  const loadMore = async () => {
-    const newOffset = offset + 12;
-    setOffset(newOffset);
-    const more = await searchGifs(query, newOffset);
-    setData((prev) => [...prev, ...more]);
-  };
-
   return (
     <main className="max-w-5xl mx-auto p-6 space-y-6">
       <h1 className="text-3xl font-bold text-center">GIF Explorer</h1>
